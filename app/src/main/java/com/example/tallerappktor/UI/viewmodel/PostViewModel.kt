@@ -1,5 +1,6 @@
 package com.example.tallerappktor.UI.viewmodel
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.tallerappktor.Data.model.Post
@@ -22,17 +23,15 @@ class PostViewModel : ViewModel() {
         viewModelScope.launch {
             try {
                 _isLoading.value = true
-                println("🔵 Cargando posts desde el repositorio...")
+                Log.d("KtorViewModel", " Cargando posts...")
                 val result = repository.getPosts()
-                println("🟢 Resultado obtenido (${result.size} posts)")
+                Log.d("KtorViewModel", " Posts recibidos: ${result.size}")
                 _posts.value = result
             } catch (e: Exception) {
-                println("🔴 Error al cargar posts: ${e.message}")
-                e.printStackTrace()
+                Log.e("KtorViewModel", " Error: ${e.message}", e)
             } finally {
                 _isLoading.value = false
             }
         }
     }
-
 }
