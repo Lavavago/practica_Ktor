@@ -1,0 +1,17 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Tema base solo para el sistema. La UI real la maneja Compose. -->
+    <style name="Theme.TallerAppKtor" parent="Theme.Material3.DayNight">
+
+        <!-- Quitar ActionBar (solo si usas Activity normal). -->
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+
+        <!-- Opcional: colores del sistema -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+        <item name="android:windowLightStatusBar">true</item>
+
+    </style>
+
+</resources>
